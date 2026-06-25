@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap');
+
+.theme-toggle {
+    --toggle-light-bg: #FFFFFF;
+    --toggle-dark-bg: #0f003b;
+    --toggle-hover-bg: #F2EFFF;
+    --color-purple: #4e26fa;
+    --color-grey: #b8b7b7;
+    --color-dark: #111111;
+    --divider-light: #e7e7e7;
+    --divider-dark: #444444;
+    --shadow-default: 0 4px 15px rgba(0, 0, 0, 0.05);
+    --shadow-dark: 0 4px 15px rgba(0, 0, 0, 0.2);
+    --shadow-active: 0 0 0 3px rgba(98, 54, 255, 0.3), 0 4px 20px rgba(98, 54, 255, 0.2);
+
+    cursor: pointer;
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle__input {
+    display: none;
+}
+
+.toggle-track {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 120px;
+    height: 52px;
+    background-color: var(--toggle-light-bg);
+    border-radius: 100px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    box-shadow: var(--shadow-default), 0 0 0 1px rgba(0, 0, 0, 0.08);
+    border: 2px solid transparent;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.toggle-icon {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.4s ease;
+}
+
+.icon-sun {
+    stroke: var(--color-purple);
+}
+
+.icon-moon {
+    stroke: var(--color-grey);
+}
+
+.toggle-divider {
+    width: 1px;
+    height: 24px;
+    background-color: var(--divider-light);
+    transition: background-color 0.4s ease;
+}
+
+.theme-toggle__input:checked+.toggle-track {
+    background-color: var(--toggle-dark-bg);
+    box-shadow: var(--shadow-dark), 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.theme-toggle__input:checked+.toggle-track .icon-sun {
+    stroke: var(--color-grey);
+}
+
+.theme-toggle__input:checked+.toggle-track .icon-moon {
+    stroke: var(--color-purple);
+}
+
+.theme-toggle__input:checked+.toggle-track .toggle-divider {
+    background-color: var(--divider-dark);
+}
+
+.theme-toggle:hover .theme-toggle__input:not(:checked)+.toggle-track {
+    background-color: var(--toggle-hover-bg);
+}
+
+.theme-toggle:hover .theme-toggle__input:not(:checked)+.toggle-track .icon-moon {
+    stroke: var(--color-dark);
+}
+
+.theme-toggle:active .toggle-track,
+.theme-toggle__input:focus-visible+.toggle-track {
+    border-color: var(--color-purple);
+    box-shadow: var(--shadow-active);
+    transform: scale(0.96);
+}
